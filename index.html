@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrewAI Training Slides</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+        }
+        .font-mono {
+            font-family: 'Space Mono', monospace;
+        }
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+            min-height: 70vh; /* Ensure slides have enough height */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .btn {
+             background-color: #2c2c44;
+             border: 1px solid #4a4a6a;
+             transition: all 0.2s ease-in-out;
+        }
+        .btn:hover {
+            background-color: #3c3c54;
+            transform: translateY(-2px);
+        }
+        .btn:disabled {
+            background-color: #242438;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .concept-card {
+            background-color: #2c2c44;
+            border: 1px solid #4a4a6a;
+            transition: all 0.2s ease-in-out;
+            height: 100%;
+        }
+        .concept-card:hover {
+            transform: translateY(-3px);
+            border-color: #2dd4bf; /* teal */
+        }
+        .comparison-box {
+            background-color: #242438;
+            border: 1px solid #4a4a6a;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        .comparison-box h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #a7a7d0;
+            margin-bottom: 0.75rem;
+        }
+        .comparison-box ul {
+            list-style-position: inside;
+            padding-left: 0;
+            color: #c0c0e0;
+        }
+        .comparison-box ul li {
+            margin-bottom: 0.5rem;
+        }
+        .core-concept-list {
+            list-style: none;
+            padding: 0;
+            font-size: 0.95rem;
+        }
+        .core-concept-list li {
+            margin-bottom: 0.5rem;
+        }
+        .core-concept-list strong {
+            color: #a7a7d0;
+            min-width: 90px;
+            display: inline-block;
+        }
+        pre[class*="language-"] {
+            border-radius: 0.5rem;
+            border: 1px solid #4a4a6a;
+            background: #2d2d2d !important;
+            font-size: 0.9em;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 min-h-screen flex flex-col justify-between">
+        
+        <main id="slides-container" class="flex-grow flex items-center justify-center">
+
+            <!-- Slide 1: Title Slide -->
+            <div class="slide active text-center">
+                <i class="ph ph-tree-structure text-8xl text-teal-400 mb-6"></i>
+                <h1 class="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-500 to-cyan-500 mb-4">
+                    CrewAI
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 font-mono">Orchestrating Autonomous AI Agents</p>
+            </div>
+            
+            <!-- Slide 2: CrewAI Offerings -->
+            <div class="slide">
+                 <div class="w-full max-w-5xl text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-10">The CrewAI Ecosystem</h2>
+                    <div class="grid md:grid-cols-3 gap-8 text-left">
+                        <div class="concept-card p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <i class="ph ph-buildings text-4xl text-teal-400 mr-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-100">Enterprise</h3>
+                            </div>
+                            <p class="text-gray-300">A multi-agent platform for deploying, running, and monitoring Agentic AI solutions at scale.</p>
+                        </div>
+                        <div class="concept-card p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <i class="ph ph-layout text-4xl text-teal-400 mr-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-100">UI Studio</h3>
+                            </div>
+                            <p class="text-gray-300">A no-code / low-code product for creating multi-agent solutions without heavy coding requirements.</p>
+                        </div>
+                        <div class="concept-card p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <i class="ph ph-code text-4xl text-teal-400 mr-4"></i>
+                                <h3 class="text-2xl font-bold text-gray-100">Open-Source</h3>
+                            </div>
+                            <p class="text-gray-300">Orchestrate high-performance AI agents with ease and scale using the core framework.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3: Focus Area -->
+            <div class="slide">
+                <div class="w-full max-w-3xl text-center">
+                    <i class="ph ph-code-block text-6xl text-blue-400 mb-6"></i>
+                    <h2 class="text-3xl md:text-4xl font-bold text-blue-300 mb-4">Focus Area: The Open-Source Framework</h2>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Our training will focus on learning and teaching the CrewAI open-source framework, as it is the core of building agentic solutions programmatically.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Slide 4: Key Concepts Intro -->
+            <div class="slide">
+                 <div class="w-full max-w-5xl text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-100 mb-10">Key Concepts: Crews vs. Flows</h2>
+                    <div class="grid md:grid-cols-2 gap-8 text-left">
+                        <!-- Crews Column -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <i class="ph ph-users-three text-5xl text-teal-400 mr-4"></i>
+                                <div>
+                                    <h3 class="text-3xl font-bold text-teal-300">Crews</h3>
+                                    <p class="text-teal-400/80">For Autonomous, Collaborative Solutions</p>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="comparison-box">
+                                    <h4>Use Cases</h4>
+                                    <ul>
+                                        <li>Autonomous problem-solving</li>
+                                        <li>Creative collaboration</li>
+                                        <li>Exploratory or open-ended tasks</li>
+                                    </ul>
+                                </div>
+                                <div class="comparison-box">
+                                    <h4>When to Choose Crews?</h4>
+                                    <p class="text-gray-300">When tasks require creativity, autonomy, or self-directed exploration.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Flows Column -->
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <i class="ph ph-flow-arrow text-5xl text-blue-400 mr-4"></i>
+                                <div>
+                                    <h3 class="text-3xl font-bold text-blue-300">Flows</h3>
+                                    <p class="text-blue-400/80">For Structured, Deterministic Workflows</p>
+                                </div>
+                            </div>
+                             <div class="space-y-4">
+                                <div class="comparison-box">
+                                    <h4>Use Cases</h4>
+                                    <ul>
+                                        <li>Deterministic outcomes</li>
+                                        <li>Auditability and compliance</li>
+                                        <li>Precise control over execution</li>
+                                    </ul>
+                                </div>
+                                <div class="comparison-box">
+                                    <h4>When to Choose Flows?</h4>
+                                    <p class="text-gray-300">When tasks need predictable, step-by-step control and traceability.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Core Concepts Combined -->
+            <div class="slide">
+                <div class="w-full max-w-6xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-10">Core Building Blocks</h2>
+                    <div class="grid md:grid-cols-3 gap-8 text-left">
+                        <!-- Agent -->
+                        <div class="bg-gray-800/50 p-6 rounded-lg">
+                            <div class="text-center mb-4">
+                                <i class="ph ph-user-gear text-6xl text-yellow-400"></i>
+                                <h3 class="text-2xl font-bold text-gray-100 mt-2">Agent</h3>
+                                <p class="text-gray-400">An autonomous unit.</p>
+                            </div>
+                            <ul class="core-concept-list">
+                                <li><strong>Role:</strong> Defines its function.</li>
+                                <li><strong>Goal:</strong> What it aims to achieve.</li>
+                                <li><strong>Backstory:</strong> Adds context/personality.</li>
+                                <li><strong>Memory:</strong> Retains context.</li>
+                                <li><strong>Tools:</strong> APIs or functions it can use.</li>
+                            </ul>
+                        </div>
+                        <!-- Task -->
+                        <div class="bg-gray-800/50 p-6 rounded-lg">
+                            <div class="text-center mb-4">
+                                <i class="ph ph-clipboard-text text-6xl text-orange-400"></i>
+                                <h3 class="text-2xl font-bold text-gray-100 mt-2">Task</h3>
+                                <p class="text-gray-400">A specific assignment.</p>
+                            </div>
+                            <ul class="core-concept-list">
+                                <li><strong>Description:</strong> What needs to be done.</li>
+                                <li><strong>Expected Output:</strong> The desired outcome.</li>
+                                <li><strong>Agent:</strong> Assigns to a specific agent.</li>
+                            </ul>
+                        </div>
+                        <!-- Crew -->
+                        <div class="bg-gray-800/50 p-6 rounded-lg">
+                            <div class="text-center mb-4">
+                                <i class="ph ph-users-three text-6xl text-cyan-400"></i>
+                                <h3 class="text-2xl font-bold text-gray-100 mt-2">Crew</h3>
+                                <p class="text-gray-400">A team of agents & tasks.</p>
+                            </div>
+                             <h4 class="font-bold text-teal-300 mb-2">Execution Types:</h4>
+                            <ul class="core-concept-list">
+                                <li><strong>Sequential:</strong> Tasks run in a defined order.</li>
+                                <li><strong>Hierarchical:</strong> A manager agent assigns tasks dynamically.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: YAML Configuration -->
+            <div class="slide">
+                <div class="w-full max-w-5xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-6">Configuration via YAML</h2>
+                    <p class="text-center text-gray-400 mb-8">Define agents and tasks in YAML files for clean, reusable components.</p>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold text-teal-300 mb-3 text-center">agents.yaml</h3>
+                            <pre><code class="language-yaml">researcher:
+  role: Senior Financial Researcher
+  goal: Research companies and news
+  backstory: >
+    A seasoned financial researcher with a 
+    talent for finding relevant information.
+  llm: openai/gpt-4o-mini</code></pre>
+                            <h3 class="text-xl font-bold text-teal-300 mb-3 mt-6 text-center">tasks.yaml</h3>
+                             <pre><code class="language-yaml">research_task:
+  description: >
+    Research the latest financial news for 
+    the company '{company}'.
+  expected_output: >
+    A summary of the top 5 news articles,
+    including their URLs.</code></pre>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-teal-300 mb-3 text-center">Using in Code</h3>
+                            <pre><code class="language-python">from crewai import Agent, Task
+
+# Assume YAML files are loaded into dictionaries
+# agents_config = load_yaml('agents.yaml')
+# tasks_config = load_yaml('tasks.yaml')
+
+# Create an agent from the config
+research_agent = Agent(
+    config=agents_config['researcher']
+)
+
+# Create a task from the config
+company_research_task = Task(
+    config=tasks_config['research_task'],
+    agent=research_agent
+)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="py-4 flex items-center justify-center space-x-4">
+            <button id="prevBtn" class="btn text-white font-bold py-2 px-6 rounded-lg">
+                <i class="ph ph-arrow-left"></i>
+            </button>
+            <span id="slide-counter" class="text-gray-400 text-sm font-mono">1 / 6</span>
+            <button id="nextBtn" class="btn text-white font-bold py-2 px-6 rounded-lg">
+                <i class="ph ph-arrow-right"></i>
+            </button>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script>
+        // Wait for the entire page to load to ensure DOM is ready
+        window.addEventListener('load', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                currentSlide = index;
+                updateNavigation();
+                // Re-run Prism highlighting when a slide changes
+                if(slides[index].querySelector('pre code')){
+                    Prism.highlightAll();
+                }
+            }
+
+            function updateNavigation() {
+                prevBtn.disabled = currentSlide === 0;
+                nextBtn.disabled = currentSlide === slides.length - 1;
+                slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    nextBtn.click();
+                } else if (e.key === 'ArrowLeft') {
+                    prevBtn.click();
+                }
+            });
+
+            showSlide(0);
+        });
+    </script>
+
+</body>
+</html>
