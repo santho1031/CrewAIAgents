@@ -97,6 +97,13 @@
             font-size: 0.9em;
             position: relative;
         }
+        .setup-step {
+            background-color: #242438;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #4a4a6a;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -310,13 +317,60 @@ result = financial_crew.kickoff(
                 </div>
             </div>
 
+            <!-- Slide 7: Project Setup -->
+            <div class="slide">
+                <div class="w-full max-w-5xl">
+                    <div class="text-center">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-100 mb-2">Project Setup</h2>
+                        <p class="text-sm text-gray-500 mb-8 font-mono">(Scaffold created by crewai.__version__ 0.165.1)</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8 text-left">
+                        <div>
+                            <div class="setup-step">
+                                <h3 class="text-lg font-bold text-teal-300 mb-2">1. Environment Setup</h3>
+                                <pre><code class="language-bash">pip install --upgrade pip crewai</code></pre>
+                            </div>
+                            <div class="setup-step">
+                                <h3 class="text-lg font-bold text-teal-300 mb-2">2. Scaffold New Project</h3>
+                                <pre><code class="language-bash">crewai create crew debate</code></pre>
+                            </div>
+                             <div class="setup-step">
+                                <h3 class="text-lg font-bold text-teal-300 mb-2">4. Run the Crew</h3>
+                                <pre><code class="language-bash"># Run from inside the project folder
+crewai run</code></pre>
+                            </div>
+                        </div>
+                        <div>
+                             <div class="setup-step h-full">
+                                <h3 class="text-lg font-bold text-teal-300 mb-2">3. Expected Project Structure</h3>
+                                <pre><code class="language-bash">debate/
+├─ .env
+├─ src/
+│  └─ debate/
+│     ├─ main.py
+│     ├─ crew.py
+│     ├─ config/
+│     │  ├─ agents.yaml
+│     │  └─ tasks.yaml
+│     └─ tools/
+│        └─ custom_tool.py
+├─ tests/
+│  └─ ...
+└─ output/
+   └─ ...</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </main>
 
         <footer class="py-4 flex items-center justify-center space-x-4">
             <button id="prevBtn" class="btn text-white font-bold py-2 px-6 rounded-lg">
                 <i class="ph ph-arrow-left"></i>
             </button>
-            <span id="slide-counter" class="text-gray-400 text-sm font-mono">1 / 6</span>
+            <span id="slide-counter" class="text-gray-400 text-sm font-mono">1 / 7</span>
             <button id="nextBtn" class="btn text-white font-bold py-2 px-6 rounded-lg">
                 <i class="ph ph-arrow-right"></i>
             </button>
@@ -327,6 +381,7 @@ result = financial_crew.kickoff(
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
     <script>
         // Wait for the entire page to load to ensure DOM is ready
         window.addEventListener('load', () => {
