@@ -107,7 +107,7 @@
 
             <!-- Slide 1: Title Slide -->
             <div class="slide active text-center">
-                <i class="ph ph-tree-structure text-8xl text-teal-400 mb-6"></i>
+                <i class="ph ph-users-three text-8xl text-teal-400 mb-6"></i>
                 <h1 class="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-500 to-cyan-500 mb-4">
                     CrewAI
                 </h1>
@@ -265,8 +265,8 @@
             <!-- Slide 6: YAML Configuration -->
             <div class="slide">
                 <div class="w-full max-w-5xl">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-6">Configuration via YAML</h2>
-                    <p class="text-center text-gray-400 mb-8">Define agents and tasks in YAML files for clean, reusable components.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-100 mb-6">Configuration & Execution</h2>
+                    <p class="text-center text-gray-400 mb-8">Define components in YAML, then assemble and run them in Python.</p>
                     <div class="grid md:grid-cols-2 gap-8">
                         <div>
                             <h3 class="text-xl font-bold text-teal-300 mb-3 text-center">agents.yaml</h3>
@@ -287,23 +287,24 @@
     including their URLs.</code></pre>
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-teal-300 mb-3 text-center">Using in Code</h3>
-                            <pre><code class="language-python">from crewai import Agent, Task
+                            <h3 class="text-xl font-bold text-teal-300 mb-3 text-center">crew.py</h3>
+                            <pre><code class="language-python">from crewai import Agent, Task, Crew, Process
 
-# Assume YAML files are loaded into dictionaries
-# agents_config = load_yaml('agents.yaml')
-# tasks_config = load_yaml('tasks.yaml')
+researcher = Agent(config=agents_config['researcher'])
+task = Task(config=tasks_config['research_task'], agent=researcher)
 
-# Create an agent from the config
-research_agent = Agent(
-    config=agents_config['researcher']
+# Assemble the crew
+financial_crew = Crew(
+    agents=[researcher],
+    tasks=[task],
+    process=Process.sequential
 )
 
-# Create a task from the config
-company_research_task = Task(
-    config=tasks_config['research_task'],
-    agent=research_agent
-)</code></pre>
+# Kick off the crew's work
+result = financial_crew.kickoff(
+    inputs={'company': 'Apple'}
+)
+</code></pre>
                         </div>
                     </div>
                 </div>
